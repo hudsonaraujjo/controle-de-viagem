@@ -78,7 +78,8 @@ footer{display:none}
 .report-brand{display:flex;align-items:center;gap:10px;border-bottom:1px solid #d7e2e5;padding-bottom:12px;margin-bottom:18px;color:#12313d}
 .report-brand img{width:48px;height:48px;border-radius:12px}.report-brand strong{font-size:22px;color:#102f3b}.report-brand small{display:block;font-size:8px;letter-spacing:.08em;color:#52727a}.report-brand>b{margin-left:auto;font-size:14px;color:#12313d}
 .splash{position:fixed;inset:0;z-index:1000;background:#061d2a;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .6s ease}
-.splash img{width:100%;height:100%;object-fit:cover;object-position:center}
+.splash img{width:94%;height:94%;max-width:620px;max-height:960px;object-fit:contain;object-position:center;border-radius:12px}
+@media(max-width:620px){.splash{padding:3vh 3vw}.splash img{width:94vw;height:94dvh;max-width:520px;max-height:94dvh;object-fit:contain}}
 .splash.hide{opacity:0;pointer-events:none}.splash-loader{position:absolute;bottom:22px;width:42px;height:3px;border-radius:5px;background:#ffffff55;overflow:hidden}
 .splash-loader:after{content:"";display:block;height:100%;width:35%;background:#23d5c8;animation:loadbar 1.5s ease-in-out infinite}
 @keyframes loadbar{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
@@ -101,7 +102,7 @@ footer{display:none}
 </head>
 <body>
 <div id="splash" class="splash" aria-label="TripFuel — Controle de Combustível em Viagens"><img src="./tripfuel-intro.webp" alt="TripFuel: carro na estrada e controle de combustível"><div class="splash-loader"></div></div>
-<header><div class="top"><div class="brand"><img class="brandmark-img" src="./icon-192.png" alt=""><div class="brandname">Trip<span>Fuel</span><small>CONTROLE DE COMBUSTÍVEL EM VIAGENS</small></div></div><button class="ghost" id="installBtn" hidden>Instalar</button></div><div class="headnote">Suas viagens, abastecimentos e custos organizados em um só lugar.</div></header>
+<header><div class="top"><div class="brand"><img class="brandmark-img" src="./icon-192.png" alt=""><div class="brandname">Trip<span>Fuel</span><small>CONTROLE DE COMBUSTÍVEL EM VIAGENS</small></div></div><button class="ghost" id="installBtn" type="button">Instalar</button></div><div class="headnote">Suas viagens, abastecimentos e custos organizados em um só lugar.</div></header>
 <main>
 <section id="homeView" class="view active">
  <div class="pagehead"><div><h1>Minhas viagens</h1><div class="sub">Cada viagem tem seu próprio histórico e relatório.</div></div><button class="primary" id="addTrip">＋ Nova viagem</button></div>
@@ -204,7 +205,16 @@ $('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let
 function csv(){let t=tripById();if(!t)return;let c=calc(t),rows=[['Viagem',t.name],['Data da viagem',t.date||''],['Veículo',t.vehicleSnapshot?.label||''],[],['Data','Abast.','Km Inicial','Km Final','Km rodado','Qt. Litros','Valor Litro','Valor Pago','Média km/L'],...c.es.map((e,i)=>{let start=i?c.es[i-1].odo:t.startOdo,d=Math.max(0,e.odo-start),paid=e.liters*e.price;return [e.date||'',i+1,start,e.odo,d,e.liters,e.price,paid,e.liters&&d?d/e.liters:'']}),['TOTAL','', '', '',c.km,c.liters,c.liters?c.price:'',c.cost,c.avg||'']];let s='\\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');download('relatorio-'+t.name.replace(/[^a-z0-9]/gi,'-')+'.csv',s,'text/csv;charset=utf-8')}
 $('csvBtn').onclick=csv;$('printBtn').onclick=()=>window.print();
 document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{let id=b.dataset.view;showView(id);if(id==='homeView'&&b.id==='navVehicles'){$('vehicleList').scrollIntoView({behavior:'smooth',block:'center'})}});
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true};
+const installButton=$('installBtn');
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(isStandalone())installButton.hidden=true;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installButton.hidden=isStandalone()});
+installButton.onclick=async()=>{
+ if(isStandalone()){installButton.hidden=true;return}
+ if(deferredPrompt){deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;deferredPrompt=null;if(choice&&choice.outcome==='accepted')installButton.hidden=true;return}
+ alert('Para instalar o TripFuel no Android:\n\n1. Abra este site pelo Google Chrome.\n2. Toque no menu ⋮ no canto superior direito.\n3. Escolha “Instalar app” ou “Adicionar à tela inicial”.\n4. Confirme a instalação.\n\nSe essa opção não aparecer, atualize a página e tente novamente pelo Chrome.');
+};
+window.addEventListener('appinstalled',()=>{installButton.hidden=true;deferredPrompt=null});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderAll();
 window.addEventListener('load',()=>{const splash=$('splash');if(splash){setTimeout(()=>{splash.classList.add('hide');setTimeout(()=>splash.remove(),650)},1900)}});
