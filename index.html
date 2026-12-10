@@ -77,9 +77,8 @@ th{background:#0b6973;color:#e4ffff}td{border-color:#1a5360}tfoot td{background:
 footer{display:none}
 .report-brand{display:flex;align-items:center;gap:10px;border-bottom:1px solid #d7e2e5;padding-bottom:12px;margin-bottom:18px;color:#12313d}
 .report-brand img{width:48px;height:48px;border-radius:12px}.report-brand strong{font-size:22px;color:#102f3b}.report-brand small{display:block;font-size:8px;letter-spacing:.08em;color:#52727a}.report-brand>b{margin-left:auto;font-size:14px;color:#12313d}
-.splash{position:fixed;inset:0;z-index:1000;background:#061d2a;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .6s ease}
-.splash img{width:94%;height:94%;max-width:620px;max-height:960px;object-fit:contain;object-position:center;border-radius:12px}
-@media(max-width:620px){.splash{padding:0}.splash img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center 48%;border-radius:0}}
+.splash{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:1000;background:#061d2a;display:flex;align-items:stretch;justify-content:stretch;overflow:hidden;padding:0;margin:0;opacity:1;transition:opacity .6s ease}
+.splash img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center center;border-radius:0;margin:0;flex:1 1 100%}
 .splash.hide{opacity:0;pointer-events:none}.splash-loader{position:absolute;bottom:22px;width:42px;height:3px;border-radius:5px;background:#ffffff55;overflow:hidden}
 .splash-loader:after{content:"";display:block;height:100%;width:35%;background:#23d5c8;animation:loadbar 1.5s ease-in-out infinite}
 @keyframes loadbar{from{transform:translateX(-100%)}to{transform:translateX(300%)}}

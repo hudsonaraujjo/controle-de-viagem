@@ -1,31 +1,17 @@
-# TripFuel — versão 3.0
+# TripFuel 3.4
 
-PWA para controle de combustível por viagem.
-
-## Arquivos
-- `index.html`: aplicativo.
-- `manifest.webmanifest`: nome e instalação TripFuel.
-- `sw.js`: cache e funcionamento offline.
-- `icon-192.png` e `icon-512.png`: novo ícone.
-- `tripfuel-intro.webp`: tela de abertura com a arte aprovada.
+Atualização visual da tela de abertura e dos ícones do aplicativo.
 
 ## Publicação no GitHub Pages
-1. Abra o repositório `controle-de-viagem`.
-2. Em **Code**, use **Add file > Upload files**.
+1. Faça backup dos dados no TripFuel antes de atualizar.
+2. No repositório `controle-de-viagem`, abra **Code > Add file > Upload files**.
 3. Envie todos os arquivos desta pasta para a raiz do repositório, substituindo os arquivos de mesmo nome.
-4. Clique em **Commit changes**.
-5. Aguarde a execução verde em **Actions** e abra o endereço do Pages.
+4. Clique em **Commit changes** e aguarde a publicação do GitHub Pages.
+5. No Android, feche o TripFuel completamente e abra novamente com internet para receber a atualização. Se continuar mostrando a versão anterior, feche e abra o app mais uma vez após alguns instantes.
 
-## Dados existentes
-A chave de armazenamento local permanece `controle-viagem-v2`, para preservar os dados já registrados no navegador/aparelho. A atualização não sincroniza os dados entre dispositivos; mantenha backups periódicos.
-
-## Novidades
-- Marca TripFuel e novo ícone.
-- Tela de abertura baseada no painel esquerdo da arte aprovada.
-- Identidade visual escura em azul-petróleo e turquesa.
-- Rodapé técnico removido.
-- Identificação TripFuel no relatório impresso/PDF.
-- Cache PWA atualizado para a versão 3.0.
-
-
-Versão 3.3: tela de abertura em tela cheia no celular, com `object-fit: cover` e enquadramento central levemente ajustado para aproveitar melhor a área disponível. Cache atualizado.
+## O que mudou
+- Tela de abertura ocupa toda a área disponível, sem limitar largura ou altura do contêiner.
+- Arte vertical mantida em sua proporção original, preenchendo a tela com `object-fit: cover`. Em telas com proporções diferentes, pode haver um corte mínimo nas extremidades para eliminar as bordas.
+- Ícones Android atualizados com as imagens oficiais enviadas.
+- Cache PWA atualizado para `tripfuel-v3-4-cache`.
+- Arquivo de dados/localStorage e cálculos do aplicativo preservados; não houve alteração na lógica de viagens ou abastecimentos.
