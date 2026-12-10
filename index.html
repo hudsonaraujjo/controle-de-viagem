@@ -216,6 +216,6 @@ installButton.onclick=async()=>{
 window.addEventListener('appinstalled',()=>{installButton.hidden=true;deferredPrompt=null});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderAll();
-window.addEventListener('load',()=>{const splash=$('splash');if(splash){setTimeout(()=>{splash.classList.add('hide');setTimeout(()=>splash.remove(),650)},1900)}});
+window.addEventListener('load',()=>{const splash=$('splash');if(splash){setTimeout(()=>{splash.classList.add('hide');setTimeout(()=>splash.remove(),650)},2900)}});
 </script>
 </body></html>

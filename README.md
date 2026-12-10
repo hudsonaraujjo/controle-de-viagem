@@ -1,4 +1,4 @@
-# TripFuel 3.4
+# TripFuel 3.5
 
 Atualização visual da tela de abertura e dos ícones do aplicativo.
 
@@ -13,5 +13,5 @@ Atualização visual da tela de abertura e dos ícones do aplicativo.
 - Tela de abertura ocupa toda a área disponível, sem limitar largura ou altura do contêiner.
 - Arte vertical mantida em sua proporção original, preenchendo a tela com `object-fit: cover`. Em telas com proporções diferentes, pode haver um corte mínimo nas extremidades para eliminar as bordas.
 - Ícones Android atualizados com as imagens oficiais enviadas.
-- Cache PWA atualizado para `tripfuel-v3-4-cache`.
+- Cache PWA atualizado para `tripfuel-v3-5-cache`.
 - Arquivo de dados/localStorage e cálculos do aplicativo preservados; não houve alteração na lógica de viagens ou abastecimentos.
