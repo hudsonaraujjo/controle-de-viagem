@@ -1,25 +1,30 @@
-# Controle de Viagem — PWA
+# Controle de Viagem — versão 2
 
-Aplicativo web instalável (PWA) para Android, com armazenamento local.
+Aplicativo PWA simples para organizar viagens independentes e abastecimentos.
 
-## Recursos da versão inicial
-- Cadastro de viagens e veículo.
-- Registro de abastecimentos (litros, valor, odômetro, combustível e modo de uso).
-- Registro de recargas elétricas (kWh, valor e odômetro).
-- Resumo de gastos, distância, consumo médio estimado em km/L e custo por km.
-- Exportação dos lançamentos em CSV.
-- Backup e restauração em JSON.
-- Interface responsiva e cache offline.
+## Arquivos
+- `index.html`: aplicativo.
+- `manifest.webmanifest`: configuração de instalação PWA.
+- `sw.js`: cache e funcionamento offline.
+- `icon-192.png` e `icon-512.png`: ícones.
 
-## Como instalar no Android
-1. Publique o conteúdo desta pasta em um serviço de hospedagem estática com HTTPS (por exemplo, GitHub Pages, Netlify ou outro).
-2. Abra o endereço publicado no Chrome do Android.
-3. Use o menu do Chrome > **Instalar app** ou **Adicionar à tela inicial**.
+## Publicação no GitHub Pages
+1. Abra o repositório `controle-de-viagem`.
+2. Em **Code**, use **Add file > Upload files**.
+3. Envie os cinco arquivos desta pasta para a raiz do repositório, substituindo os arquivos de mesmo nome quando solicitado.
+4. Clique em **Commit changes**.
+5. Aguarde a execução verde em **Actions** e abra o endereço do Pages.
 
-O PWA não pode ser instalado diretamente abrindo o `index.html` localmente: a instalação exige hospedagem HTTPS (ou localhost para testes).
+## Recursos
+- Histórico de viagens independentes.
+- Cadastro de veículos e associação do veículo à viagem.
+- O nome/modelo/placa do veículo fica congelado na viagem para preservar o histórico.
+- Registro, edição e exclusão de abastecimentos.
+- Quilometragem inicial do trecho preenchida a partir do fim do trecho anterior.
+- Cálculo de km rodado, valor pago, preço médio por litro, km/L, custo/km e km por real.
+- Relatório em tabela, exportação CSV e impressão/Salvar como PDF.
+- Backup e restauração JSON.
+- Dados locais no navegador; sem login e sem nuvem.
 
-## Privacidade e backup
-Os registros ficam no `localStorage` do navegador, neste aparelho. Limpar os dados do navegador pode apagar os lançamentos. Use **Baixar backup** regularmente. Para transferir para outro aparelho, baixe o backup e use **Restaurar backup** no outro dispositivo.
-
-## Observação sobre o cálculo
-O consumo médio de combustível é uma estimativa: soma os quilômetros entre abastecimentos consecutivos e divide pelo total de litros lançados. Para maior precisão, registre abastecimentos completos de forma consistente. Recargas entram no total de despesas e no custo por km, mas não são convertidas em km/L.
+## Importante
+Os dados da versão anterior não são apagados automaticamente, mas a versão 2 usa uma nova chave local. Faça backup de dados importantes antes de trocar a versão. Para dados novos, use o botão **Baixar backup** periodicamente.

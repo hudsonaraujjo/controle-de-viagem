@@ -2,145 +2,155 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#102a43">
-<meta name="description" content="Controle seus abastecimentos, recargas e custos de viagem.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#102b3f">
+<meta name="description" content="Controle simples de viagens e gastos com combustível.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
 <title>Controle de Viagem</title>
 <style>
-:root{--navy:#102a43;--blue:#176b87;--bg:#f2f5f8;--card:#fff;--ink:#172b3a;--muted:#667788;--line:#e2e8ee;--green:#16835d;--red:#b54747;--shadow:0 8px 24px rgba(16,42,67,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:linear-gradient(135deg,#102a43,#176b87);color:#fff;padding:20px 18px 24px;border-radius:0 0 24px 24px}
-.top{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px}.logo{width:38px;height:38px;border-radius:12px;background:#ffffff20;display:grid;place-items:center;font-size:21px}
-header p{margin:12px 0 0;color:#d8e8ef;font-size:13px}
-main{max-width:900px;margin:18px auto;padding:0 14px 40px}
-.hero{background:#fff;border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-top:-2px}
-.eyebrow{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
-.total{font-size:32px;font-weight:800;letter-spacing:-.04em;margin:2px 0 14px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.metric{background:#f3f7fa;padding:11px;border-radius:12px;min-width:0}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:17px;margin-top:3px;white-space:nowrap}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 2px 10px}
-h2{font-size:18px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
-button,.button{border:0;border-radius:11px;padding:11px 14px;font:700 13px system-ui;cursor:pointer}
-.primary{background:var(--blue);color:#fff}.secondary{background:#e8f0f4;color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}
-.tripbar{display:flex;gap:8px;align-items:center;margin:12px 0 16px}.tripbar select{flex:1}
-select,input{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);min-width:0}
-label{display:block;font-size:12px;font-weight:700;color:#526577;margin:0 0 5px}
-.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
-.empty{text-align:center;padding:30px 18px;color:var(--muted)}.empty .big{font-size:34px;margin-bottom:8px}
-.record{display:grid;grid-template-columns:1fr auto;gap:8px;padding:13px 0;border-bottom:1px solid var(--line)}.record:last-child{border-bottom:0}
-.record strong{font-size:14px}.record small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.record .amount{text-align:right;font-weight:800}.tag{display:inline-block;padding:3px 7px;border-radius:20px;background:#e8f2f6;color:#24566c;font-size:10px;font-weight:800;margin-left:5px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}
-.modal{position:fixed;inset:0;background:#0c2235a8;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.show{display:flex}.sheet{width:min(100%,560px);max-height:92vh;overflow:auto;background:#fff;border-radius:22px;padding:20px;box-shadow:0 20px 60px #0004}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheet h2{font-size:20px}.close{background:#edf2f5;padding:7px 11px}.form-actions{display:flex;gap:8px;margin-top:18px}.form-actions button{flex:1}
-.tabs{display:flex;gap:8px;margin:16px 0}.tab{flex:1;background:#e8eef2;color:#506273}.tab.active{background:var(--navy);color:white}
-.note{color:var(--muted);font-size:12px;margin-top:10px}.hidden{display:none!important}
-footer{max-width:900px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:11px;text-align:center}
-@media(min-width:650px){.modal{align-items:center}.metrics{gap:14px}.metric{padding:14px}.metric strong{font-size:20px}}
-@media(max-width:420px){.metrics{grid-template-columns:repeat(2,1fr)}.metric:last-child{grid-column:1/-1}.toolbar{align-items:flex-start;flex-direction:column}.formgrid{gap:10px}}
+:root{--navy:#102b3f;--blue:#167c80;--teal:#21a19a;--bg:#f3f6f7;--paper:#fff;--ink:#182b38;--muted:#70818b;--line:#e4eaec;--soft:#eaf4f3;--red:#b34c4c;--shadow:0 12px 32px rgba(16,43,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+header{background:linear-gradient(135deg,#102b3f,#155b67);color:#fff;padding:20px 18px 28px;border-radius:0 0 26px 26px}
+.top{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:800;letter-spacing:-.3px}.brandmark{height:42px;width:42px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:22px}
+.headnote{max-width:980px;margin:12px auto 0;color:#d5e7e8;font-size:13px}
+main{max-width:980px;margin:20px auto;padding:0 15px 44px}
+button.primary{background:var(--teal);color:white;padding:12px 16px;border-radius:12px;font-weight:750;box-shadow:0 5px 14px #167c8030}
+button.ghost{background:#eaf1f2;color:var(--navy);padding:10px 13px;border-radius:11px;font-weight:700}
+button.danger{background:#fff0f0;color:var(--red);padding:9px 12px;border-radius:10px;font-weight:700}
+button.small{padding:8px 10px;font-size:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.view{display:none}.view.active{display:block}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 16px}.pagehead h1{font-size:24px;letter-spacing:-.7px;margin:0}.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.card{background:var(--paper);border:1px solid #edf0f1;border-radius:18px;padding:17px;box-shadow:var(--shadow);margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#fff,#f2f9f8);border:1px solid #e1eeec}
+.hero-label{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em}.hero-total{font-size:34px;font-weight:850;letter-spacing:-1.2px;margin:2px 0 14px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.metric{background:#f2f6f6;padding:11px;border-radius:13px;min-width:0}.metric span{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:16px;margin-top:4px;white-space:nowrap}
+.section-title{font-size:16px;font-weight:800;margin:0 0 12px}.trip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.trip-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;text-align:left;box-shadow:0 6px 18px #102b3f08;transition:.15s}.trip-card:active{transform:scale(.99)}.trip-card h3{margin:8px 0 3px;font-size:17px}.trip-card .trip-meta{font-size:12px;color:var(--muted)}.trip-stats{display:flex;gap:15px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}.trip-stats div{font-size:12px;color:var(--muted)}.trip-stats b{display:block;color:var(--ink);font-size:14px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:30px;background:var(--soft);color:#176b68;padding:5px 9px;font-size:11px;font-weight:800}
+.empty{text-align:center;padding:34px 18px;color:var(--muted)}.empty .symbol{font-size:36px;margin-bottom:8px}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 2px 10px}.toolbar h2{font-size:17px;margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.selecttrip{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px;color:var(--ink)}
+.field label{display:block;font-size:12px;font-weight:750;color:#566b76;margin:0 0 5px}.field input,.field select{width:100%;padding:12px;border:1px solid #dce5e7;border-radius:11px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #21a19a20}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:780px;font-size:12px;background:#fff}th{background:#edf4f4;color:#49616b;text-align:right;font-size:11px;padding:11px 9px;white-space:nowrap}th:first-child,td:first-child{text-align:center}td{text-align:right;padding:11px 9px;border-top:1px solid var(--line);white-space:nowrap}td.name{text-align:left}tfoot td{font-weight:850;background:#f5f8f8}
+.entry-list{display:flex;flex-direction:column;gap:9px}.entry{display:flex;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px}.entry b{font-size:14px}.entry small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.entry-right{text-align:right;white-space:nowrap}.entry-right strong{font-size:14px}
+.vehicle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.vehicle-row:last-child{border:0}.vehicle-icon{width:42px;height:42px;border-radius:13px;background:#edf5f4;display:grid;place-items:center;font-size:20px}
+.tabs{display:flex;gap:8px;margin:14px 0}.tab{flex:1;background:#eaf0f1;color:#536771;border-radius:10px;padding:10px;font-weight:750}.tab.active{background:var(--navy);color:#fff}
+.modal{position:fixed;inset:0;background:#081c29a8;display:none;align-items:flex-end;justify-content:center;padding:10px;z-index:10}.modal.show{display:flex}.sheet{background:#fff;width:min(100%,560px);max-height:92vh;overflow:auto;border-radius:23px;padding:20px;box-shadow:0 24px 70px #0004}.sheethead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheethead h2{margin:0;font-size:20px}.close{background:#edf2f3;border-radius:10px;padding:8px 11px}.formactions{display:flex;gap:8px;margin-top:18px}.formactions button{flex:1}
+.bottomnav{position:sticky;bottom:0;z-index:4;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));margin:25px -15px -44px}.navinner{width:min(980px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.navbtn{background:transparent;color:#71818a;border-radius:12px;padding:8px 5px;font-size:11px;font-weight:750}.navbtn span{display:block;font-size:19px;margin-bottom:2px}.navbtn.active{background:#eaf4f3;color:#126c6a}
+footer{text-align:center;color:#8a999f;font-size:11px;padding:18px}
+@media(max-width:620px){.trip-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:15px}.pagehead h1{font-size:21px}.pagehead{align-items:flex-start}.hero-total{font-size:30px}}
+@media(min-width:650px){.modal{align-items:center}.card{padding:20px}}
+@media print{header,.bottomnav,.pagehead button,.toolbar .actions,.actions,#addFuel,#finishTrip,#removeTrip,footer{display:none!important}body{background:#fff}main{max-width:none;margin:0;padding:0}.view{display:none!important}#detailView{display:block!important}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.tablewrap{overflow:visible}table{min-width:0;font-size:9px}th,td{padding:5px 4px}.hero-total{font-size:24px}}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand"><div class="logo">🚙</div> Controle de Viagem</div><button class="secondary" id="installBtn" hidden>Instalar app</button></div><p>Abastecimentos, recargas e custos em um só lugar.</p></header>
+<header><div class="top"><div class="brand"><div class="brandmark">🚗</div><div>Controle de Viagem</div></div><button class="ghost" id="installBtn" hidden>Instalar</button></div><div class="headnote">Suas viagens, abastecimentos e custos organizados em um só lugar.</div></header>
 <main>
-<section class="hero">
-  <div class="eyebrow" id="tripCaption">Resumo da viagem</div>
-  <div class="total" id="totalCost">R$ 0,00</div>
+<section id="homeView" class="view active">
+ <div class="pagehead"><div><h1>Minhas viagens</h1><div class="sub">Cada viagem tem seu próprio histórico e relatório.</div></div><button class="primary" id="addTrip">＋ Nova viagem</button></div>
+ <div id="tripCards" class="trip-grid"></div>
+ <div class="toolbar"><h2>Meus veículos</h2><button class="ghost small" id="addVehicle">＋ Cadastrar</button></div>
+ <section class="card" id="vehicleList"></section>
+</section>
+<section id="detailView" class="view">
+ <div class="pagehead"><div><button class="ghost small" id="backHome">← Viagens</button><h1 id="detailTitle" style="margin-top:10px">Viagem</h1><div class="sub" id="detailSub"></div></div><button class="ghost small" id="editTrip">Editar</button></div>
+ <section class="card hero">
+  <div class="hero-label">Total gasto com combustível</div><div class="hero-total" id="sumCost">R$ 0,00</div>
   <div class="metrics">
-    <div class="metric"><small>Distância registrada</small><strong id="distance">0 km</strong></div>
-    <div class="metric"><small>Consumo médio combustível</small><strong id="avgConsumption">—</strong></div>
-    <div class="metric"><small>Custo por km</small><strong id="costPerKm">—</strong></div>
+   <div class="metric"><span>Distância</span><strong id="sumKm">0 km</strong></div>
+   <div class="metric"><span>Litros</span><strong id="sumLiters">0 L</strong></div>
+   <div class="metric"><span>Consumo médio</span><strong id="sumAvg">—</strong></div>
+   <div class="metric"><span>Custo por km</span><strong id="sumKmCost">—</strong></div>
   </div>
+ </section>
+ <div class="toolbar"><h2>Abastecimentos</h2><button class="primary" id="addFuel">＋ Abastecimento</button></div>
+ <section class="card" id="fuelTable"></section>
+ <div class="toolbar"><h2>Relatório da viagem</h2><div class="actions"><button class="ghost small" id="csvBtn">Exportar CSV</button><button class="ghost small" id="printBtn">PDF / Imprimir</button></div></div>
+ <section class="card" id="report"></section>
+ <div class="actions"><button class="ghost" id="finishTrip">Finalizar viagem</button><button class="danger" id="removeTrip">Excluir viagem</button></div>
 </section>
-<div class="tripbar"><select id="tripSelect" aria-label="Selecionar viagem"></select><button class="primary" id="newTripBtn">+ Viagem</button></div>
-<div class="toolbar"><h2>Lançamentos</h2><div class="actions"><button class="secondary" id="exportBtn">Exportar CSV</button><button class="primary" id="newEntryBtn">+ Lançamento</button></div></div>
-<section class="card" id="records"></section>
-<div class="toolbar"><h2>Dados e segurança</h2></div>
-<section class="card">
- <div class="actions">
-  <button class="secondary" id="backupBtn">Baixar backup</button>
-  <button class="secondary" id="restoreBtn">Restaurar backup</button>
-  <button class="danger" id="deleteTripBtn">Excluir viagem</button>
- </div>
- <input type="file" id="restoreFile" accept="application/json" class="hidden">
- <p class="note">Os dados ficam salvos neste aparelho e neste navegador. Faça backups periódicos para não perder seus registros.</p>
+<section id="dataView" class="view">
+ <div class="pagehead"><div><h1>Dados e backup</h1><div class="sub">Seus registros ficam salvos neste aparelho.</div></div></div>
+ <section class="card"><h2 class="section-title">Segurança dos dados</h2><p class="sub">Faça backup regularmente. Você poderá restaurar suas viagens em outro celular ou navegador.</p><div class="actions"><button class="primary" id="backupBtn">Baixar backup</button><button class="ghost" id="restoreBtn">Restaurar backup</button></div><input type="file" id="restoreFile" accept="application/json" hidden></section>
+ <section class="card"><h2 class="section-title">Sobre os cálculos</h2><p class="sub">O consumo é calculado pela distância entre abastecimentos consecutivos dividida pelos litros abastecidos. Para um resultado consistente, informe o hodômetro em todos os abastecimentos e mantenha o padrão de abastecer com o tanque cheio.</p></section>
 </section>
+<nav class="bottomnav"><div class="navinner"><button class="navbtn active" data-view="homeView"><span>🧭</span>Viagens</button><button class="navbtn" data-view="homeView" id="navVehicles"><span>🚘</span>Veículos</button><button class="navbtn" data-view="dataView"><span>💾</span>Backup</button></div></nav>
 </main>
-<footer>Controle de Viagem · Versão inicial 1.0 · Funciona offline após a primeira abertura com internet.</footer>
+<footer>Controle de Viagem · Dados armazenados localmente · Funciona offline após a primeira abertura</footer>
 
-<div class="modal" id="tripModal"><div class="sheet"><div class="sheethead"><h2>Nova viagem</h2><button class="close" data-close>✕</button></div>
-<form id="tripForm"><div class="formgrid">
-<div class="field"><label for="tripName">Nome da viagem *</label><input id="tripName" required placeholder="Ex.: Brasília a João Pessoa"></div>
-<div class="field"><label for="vehicle">Veículo</label><input id="vehicle" placeholder="Ex.: BYD Song Pro"></div>
-<div class="field"><label for="startDate">Data de início</label><input id="startDate" type="date"></div>
-<div class="field"><label for="startOdo">Odômetro inicial (km)</label><input id="startOdo" type="number" min="0" step="0.1" placeholder="Ex.: 126500"></div>
-</div><div class="form-actions"><button type="button" class="secondary" data-close>Cancelar</button><button class="primary">Salvar viagem</button></div></form></div></div>
+<div class="modal" id="tripModal"><div class="sheet"><div class="sheethead"><h2 id="tripModalTitle">Nova viagem</h2><button class="close" data-close>✕</button></div><form id="tripForm"><div class="grid">
+ <div class="field full"><label>Nome da viagem *</label><input id="tripName" required placeholder="Ex.: Brasília – João Pessoa – Ceará"></div>
+ <div class="field"><label>Veículo *</label><select id="tripVehicle" required></select></div>
+ <div class="field"><label>Data de início</label><input id="tripDate" type="date"></div>
+ <div class="field"><label>Quilometragem inicial (km) *</label><input id="tripStart" type="number" min="0" step="0.1" required placeholder="Ex.: 129500"></div>
+ <div class="field"><label>Status</label><select id="tripStatus"><option value="Em andamento">Em andamento</option><option value="Concluída">Concluída</option></select></div>
+ </div><p class="hint">O veículo ficará registrado nesta viagem como um retrato do cadastro na data de criação. Alterações futuras no cadastro não modificam viagens antigas.</p><div class="formactions"><button type="button" class="ghost" data-close>Cancelar</button><button class="primary">Salvar viagem</button></div></form></div></div>
 
-<div class="modal" id="entryModal"><div class="sheet"><div class="sheethead"><h2>Novo lançamento</h2><button class="close" data-close>✕</button></div>
-<form id="entryForm">
-<div class="tabs"><button type="button" class="tab active" data-kind="fuel">⛽ Combustível</button><button type="button" class="tab" data-kind="charge">⚡ Recarga</button></div>
-<input id="entryKind" type="hidden" value="fuel">
-<div class="formgrid">
-<div class="field"><label for="entryDate">Data *</label><input id="entryDate" type="date" required></div>
-<div class="field"><label for="odo">Odômetro (km) *</label><input id="odo" type="number" min="0" step="0.1" required placeholder="Quilometragem atual"></div>
-<div class="field"><label for="quantity" id="quantityLabel">Litros abastecidos *</label><input id="quantity" type="number" min="0.001" step="0.001" required placeholder="Ex.: 35,5"></div>
-<div class="field"><label for="amount">Valor pago (R$) *</label><input id="amount" type="number" min="0.01" step="0.01" required placeholder="Ex.: 210,00"></div>
-<div class="field"><label for="unit" id="unitLabel">Combustível</label><select id="unit"><option>Gasolina</option><option>Etanol</option><option>Diesel</option><option>GNV</option><option>Outro</option></select></div>
-<div class="field"><label for="mode">Modo de utilização</label><select id="mode"><option value="Híbrido">Híbrido</option><option value="Combustão">Combustão</option><option value="Elétrico">Elétrico</option></select></div>
-<div class="field full"><label for="entryNote">Observação (opcional)</label><input id="entryNote" placeholder="Posto, cidade, tipo de combustível etc."></div>
-</div>
-<p class="note" id="entryHint">Para calcular km/L, registre os abastecimentos com odômetro e litros. A distância será estimada entre abastecimentos consecutivos.</p>
-<div class="form-actions"><button type="button" class="secondary" data-close>Cancelar</button><button class="primary">Salvar lançamento</button></div>
-</form></div></div>
+<div class="modal" id="vehicleModal"><div class="sheet"><div class="sheethead"><h2 id="vehicleModalTitle">Cadastrar veículo</h2><button class="close" data-close>✕</button></div><form id="vehicleForm"><div class="grid">
+ <div class="field"><label>Marca *</label><input id="vBrand" required placeholder="Ex.: BYD"></div><div class="field"><label>Modelo *</label><input id="vModel" required placeholder="Ex.: Song Pro GS"></div>
+ <div class="field"><label>Placa (opcional)</label><input id="vPlate" placeholder="ABC1D23"></div><div class="field"><label>Combustível</label><select id="vFuel"><option>Gasolina</option><option>Etanol</option><option>Diesel</option><option>Flex</option><option>GNV</option><option>Outro</option></select></div>
+ </div><div class="formactions"><button type="button" class="ghost" data-close>Cancelar</button><button class="primary">Salvar veículo</button></div></form></div></div>
+
+<div class="modal" id="fuelModal"><div class="sheet"><div class="sheethead"><h2 id="fuelModalTitle">Novo abastecimento</h2><button class="close" data-close>✕</button></div><form id="fuelForm"><div class="grid">
+ <div class="field"><label>Data *</label><input id="fuelDate" type="date" required></div><div class="field"><label>Odômetro final (km) *</label><input id="fuelOdo" type="number" min="0" step="0.1" required></div>
+ <div class="field"><label>Quantidade (litros) *</label><input id="fuelLiters" type="number" min="0.001" step="0.001" required></div><div class="field"><label>Preço por litro (R$) *</label><input id="fuelPrice" type="number" min="0.001" step="0.001" required></div>
+ <div class="field full"><label>Observação (opcional)</label><input id="fuelNote" placeholder="Posto, cidade ou observação"></div>
+ </div><p class="hint" id="fuelCalcPreview">Valor pago será calculado automaticamente: litros × preço por litro.</p><div class="formactions"><button type="button" class="ghost" data-close>Cancelar</button><button class="primary">Salvar abastecimento</button></div></form></div></div>
 
 <script>
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(n||0);
-const num=n=>new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2}).format(n||0);
-const today=()=>new Date().toISOString().slice(0,10);
-const KEY='controle-viagem-v1';
-let state=load(), deferredInstall=null, kind='fuel';
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{trips:[],active:null}}catch{return {trips:[],active:null}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function activeTrip(){return state.trips.find(t=>t.id===state.active)}
-function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- const trip=activeTrip();$('tripSelect').innerHTML=state.trips.length?state.trips.map(t=>`<option value="${t.id}" ${t.id===state.active?'selected':''}>${escapeHtml(t.name)}</option>`).join(''):'<option value="">Nenhuma viagem cadastrada</option>';
- $('tripCaption').textContent=trip?`${trip.name}${trip.vehicle?' · '+trip.vehicle:''}`:'Resumo da viagem';
- const entries=trip?[...trip.entries].sort((a,b)=>a.date.localeCompare(b.date)||a.odo-b.odo):[];
- const fuels=entries.filter(e=>e.kind==='fuel').sort((a,b)=>a.odo-b.odo);
- let fuelLiters=fuels.reduce((s,e)=>s+e.quantity,0), fuelCost=fuels.reduce((s,e)=>s+e.amount,0), chargeCost=entries.filter(e=>e.kind==='charge').reduce((s,e)=>s+e.amount,0);
- let first=trip?.startOdo??(entries.length?Math.min(...entries.map(e=>e.odo)):0), last=entries.length?Math.max(...entries.map(e=>e.odo)):first;
- let distance=Math.max(0,last-first), total=fuelCost+chargeCost;
- let intervalKm=fuels.length>1?Math.max(0,fuels[fuels.length-1].odo-fuels[0].odo):0;
- let intervalLiters=fuels.slice(1).reduce((s,e)=>s+e.quantity,0);
- let consumption=intervalKm>0&&intervalLiters>0?intervalKm/intervalLiters:null;
- $('totalCost').textContent=money(total);$('distance').textContent=num(distance)+' km';$('avgConsumption').textContent=consumption?num(consumption)+' km/L':'—';$('costPerKm').textContent=distance?money(total/distance)+'/km':'—';
- if(!trip){$('records').innerHTML='<div class="empty"><div class="big">🧭</div><strong>Comece criando sua primeira viagem</strong><br>Depois, registre abastecimentos e recargas.</div>';return}
- if(!entries.length){$('records').innerHTML='<div class="empty"><div class="big">⛽</div><strong>Nenhum lançamento ainda</strong><br>Toque em “+ Lançamento” para registrar o primeiro abastecimento.</div>';return}
- $('records').innerHTML=entries.slice().reverse().map(e=>`<div class="record"><div><strong>${e.kind==='fuel'?'⛽':'⚡'} ${e.kind==='fuel'?'Abastecimento':'Recarga'} <span class="tag">${escapeHtml(e.mode||'')}</span></strong><small>${new Date(e.date+'T12:00:00').toLocaleDateString('pt-BR')} · Odômetro ${num(e.odo)} km</small><small>${num(e.quantity)} ${e.kind==='fuel'?'L': 'kWh'} · ${escapeHtml(e.unit||'')} ${e.note?'· '+escapeHtml(e.note):''}</small></div><div class="amount">${money(e.amount)}<small>${money(e.amount/e.quantity)}/${e.kind==='fuel'?'L':'kWh'}</small><button class="danger" style="padding:5px 8px;margin-top:6px" data-delete="${e.id}">Excluir</button></div></div>`).join('');
+const $=id=>document.getElementById(id), KEY='controle-viagem-v2';
+const fmt=(n,d=2)=>new Intl.NumberFormat('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(Number(n)||0);
+const brl=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
+const today=()=>new Date().toLocaleDateString('en-CA');
+const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=load(),activeTripId=null,editingTrip=null,editingVehicle=null,editingFuel=null,deferredPrompt=null;
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.trips)&&Array.isArray(d.vehicles))return d;let old=JSON.parse(localStorage.getItem('controle-viagem-v1'));if(old&&Array.isArray(old.trips)){let vehicles=[],trips=old.trips.map(t=>{let label=(t.vehicle||'Veículo anterior').trim(),v=vehicles.find(x=>x.label===label);if(!v){v={id:uid(),brand:label,model:'',plate:'',fuel:'Gasolina',label};vehicles.push(v)}return {id:t.id||uid(),name:t.name||'Viagem importada',date:t.date||'',startOdo:Number(t.startOdo)||0,status:'Em andamento',vehicleId:v.id,vehicleSnapshot:{...v,label},entries:(t.entries||[]).filter(e=>e.kind==='fuel').map(e=>({id:e.id||uid(),date:e.date||today(),odo:Number(e.odo)||0,liters:Number(e.quantity)||0,price:Number(e.quantity)?Number(e.amount)/Number(e.quantity):0,note:e.note||''})),createdAt:new Date().toISOString()}});return {vehicles,trips}}}catch(e){}return {vehicles:[],trips:[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderHome();if(activeTripId)renderDetail()}
+function vehicleLabel(v){return [v.brand,v.model].filter(Boolean).join(' ')+(v.plate?' · '+v.plate:'')}
+function tripById(){return db.trips.find(t=>t.id===activeTripId)}
+function sortedEntries(t){return [...(t.entries||[])].sort((a,b)=>Number(a.odo)-Number(b.odo)||a.date.localeCompare(b.date))}
+function calc(t){let es=sortedEntries(t),km=0,liters=0,cost=0,prev=Number(t.startOdo)||0;for(let e of es){let delta=Math.max(0,Number(e.odo)-prev);e._km=delta;km+=delta;liters+=Number(e.liters);cost+=Number(e.liters)*Number(e.price);prev=Number(e.odo)}return {es,km,liters,cost,avg:liters?km/liters:0,price:liters?cost/liters:0,perKm:km?cost/km:0,last:prev}}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));}
+function open(id){$(id).classList.add('show')}function close(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
+function renderHome(){
+ let cards=$('tripCards');if(!db.trips.length)cards.innerHTML='<section class="card empty" style="grid-column:1/-1"><div class="symbol">🧭</div><b>Nenhuma viagem cadastrada</b>Crie sua primeira viagem para começar a registrar os abastecimentos.<div style="margin-top:14px"><button class="primary" data-first-trip="1">＋ Criar primeira viagem</button></div></section>';
+ else cards.innerHTML=[...db.trips].sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||'')).map(t=>{let c=calc(t);return `<button class="trip-card" data-open-trip="${t.id}"><span class="pill">${t.status==='Concluída'?'✓ Concluída':'● Em andamento'}</span><h3>${esc(t.name)}</h3><div class="trip-meta">${esc(t.vehicleSnapshot?.label||'Veículo não informado')} · ${t.date?new Date(t.date+'T12:00:00').toLocaleDateString('pt-BR'):''}</div><div class="trip-stats"><div><b>${fmt(c.km,0)} km</b>Distância</div><div><b>${brl(c.cost)}</b>Combustível</div><div><b>${c.avg?fmt(c.avg)+' km/L':'—'}</b>Média</div></div></button>`}).join('');
+ $('vehicleList').innerHTML=db.vehicles.length?db.vehicles.map(v=>`<div class="vehicle-row"><div style="display:flex;align-items:center;gap:11px"><div class="vehicle-icon">🚘</div><div><b>${esc(vehicleLabel(v))}</b><div class="sub">${esc(v.fuel||'Combustível não informado')}</div></div></div><div class="actions"><button class="ghost small" data-edit-vehicle="${v.id}">Editar</button><button class="danger small" data-delete-vehicle="${v.id}">Excluir</button></div></div>`).join(''):'<div class="empty"><div class="symbol">🚘</div><b>Nenhum veículo cadastrado</b>Cadastre um veículo para associá-lo às viagens.</div>';
 }
-function open(id){$(id).classList.add('show')}
-function close(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))}
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
-$('newTripBtn').onclick=()=>{$('tripForm').reset();$('startDate').value=today();open('tripModal')};
-$('tripForm').onsubmit=e=>{e.preventDefault();let t={id:crypto.randomUUID(),name:$('tripName').value.trim(),vehicle:$('vehicle').value.trim(),date:$('startDate').value,startOdo:Number($('startOdo').value)||0,entries:[]};state.trips.push(t);state.active=t.id;save();close()};
-$('tripSelect').onchange=e=>{state.active=e.target.value;save()};
-$('newEntryBtn').onclick=()=>{if(!activeTrip()){alert('Crie uma viagem antes de lançar abastecimentos.');return}$('entryForm').reset();$('entryDate').value=today();$('entryKind').value='fuel';setKind('fuel');let t=activeTrip();let max=Math.max(t.startOdo||0,...t.entries.map(x=>x.odo||0));$('odo').value=max||'';open('entryModal')};
-function setKind(k){kind=k;$('entryKind').value=k;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.kind===k));$('quantityLabel').textContent=k==='fuel'?'Litros abastecidos *':'Energia (kWh) *';$('unitLabel').textContent=k==='fuel'?'Combustível':'Tipo de recarga';$('unit').innerHTML=k==='fuel'?'<option>Gasolina</option><option>Etanol</option><option>Diesel</option><option>GNV</option><option>Outro</option>':'<option>Recarga residencial</option><option>Recarga pública</option><option>Outro</option>';$('entryHint').textContent=k==='fuel'?'Para calcular km/L, registre os abastecimentos com odômetro e litros. A distância será estimada entre abastecimentos consecutivos.':'Registre a energia em kWh e o valor pago. As recargas entram no custo total e no custo por km.'}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setKind(b.dataset.kind));
-$('entryForm').onsubmit=e=>{e.preventDefault();let t=activeTrip(),q=Number($('quantity').value),a=Number($('amount').value),o=Number($('odo').value);if(!t||q<=0||a<=0){alert('Confira os valores informados.');return}if(t.entries.some(x=>x.odo===o&&x.date===$('entryDate').value)){if(!confirm('Já existe um lançamento com esta data e quilometragem. Deseja continuar?'))return}t.entries.push({id:crypto.randomUUID(),kind,date:$('entryDate').value,odo:o,quantity:q,amount:a,unit:$('unit').value,mode:$('mode').value,note:$('entryNote').value.trim()});save();close()};
-$('records').onclick=e=>{let id=e.target.dataset.delete;if(id&&confirm('Excluir este lançamento?')){let t=activeTrip();t.entries=t.entries.filter(x=>x.id!==id);save()}};
-$('deleteTripBtn').onclick=()=>{let t=activeTrip();if(!t)return;if(confirm(`Excluir a viagem “${t.name}” e todos os seus lançamentos?`)){state.trips=state.trips.filter(x=>x.id!==t.id);state.active=state.trips[0]?.id||null;save()}};
-function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-$('backupBtn').onclick=()=>download('backup-controle-viagem.json',JSON.stringify(state,null,2),'application/json');
-$('restoreBtn').onclick=()=>$('restoreFile').click();
-$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.trips))throw Error();if(confirm('A restauração substituirá os dados atuais deste navegador. Continuar?')){state=d;save();alert('Backup restaurado.')}}catch{alert('Não foi possível ler este arquivo de backup.')}e.target.value=''};
-$('exportBtn').onclick=()=>{let t=activeTrip();if(!t){alert('Nenhuma viagem selecionada.');return}let rows=[['Viagem','Data','Tipo','Odômetro km','Quantidade','Unidade','Valor R$','Modo','Observação'],...t.entries.map(e=>[t.name,e.date,e.kind==='fuel'?'Combustível':'Recarga',e.odo,e.quantity,e.kind==='fuel'?'L':'kWh',e.amount,e.mode,e.note])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');download('lancamentos-'+t.name.replace(/[^a-z0-9]/gi,'-')+'.csv',csv,'text/csv;charset=utf-8')};
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').hidden=false});
-$('installBtn').onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').hidden=true};
+function renderDetail(){
+ let t=tripById();if(!t)return;let c=calc(t);$('detailTitle').textContent=t.name;$('detailSub').textContent=(t.vehicleSnapshot?.label||'Veículo')+' · '+(t.date?new Date(t.date+'T12:00:00').toLocaleDateString('pt-BR'):'');
+ $('sumCost').textContent=brl(c.cost);$('sumKm').textContent=fmt(c.km,0)+' km';$('sumLiters').textContent=fmt(c.liters)+' L';$('sumAvg').textContent=c.avg?fmt(c.avg)+' km/L':'—';$('sumKmCost').textContent=c.perKm?brl(c.perKm)+'/km':'—';
+ if(!c.es.length)$('fuelTable').innerHTML='<div class="empty"><div class="symbol">⛽</div><b>Nenhum abastecimento registrado</b>Adicione o primeiro abastecimento para montar o relatório.</div>';
+ else {$('fuelTable').innerHTML=`<div class="tablewrap"><table><thead><tr><th>Abast.</th><th>Km inicial</th><th>Km final</th><th>Km rodado</th><th>Qt. litros</th><th>R$/litro</th><th>Valor pago</th><th>Média km/L</th><th>Km/R$</th><th></th></tr></thead><tbody>${c.es.map((e,i)=>{let start=i?c.es[i-1].odo:t.startOdo,dist=Math.max(0,e.odo-start),paid=e.liters*e.price;return `<tr><td>${i+1}</td><td>${fmt(start,0)}</td><td>${fmt(e.odo,0)}</td><td>${fmt(dist,0)}</td><td>${fmt(e.liters,3)}</td><td>${brl(e.price)}</td><td>${brl(paid)}</td><td>${e.liters&&dist?fmt(dist/e.liters):'—'}</td><td>${paid&&dist?fmt(dist/paid):'—'}</td><td><button class="ghost small" data-edit-fuel="${e.id}">Editar</button> <button class="danger small" data-delete-fuel="${e.id}">×</button></td></tr>`}).join('')}</tbody><tfoot><tr><td colspan="3">TOTAL / MÉDIA</td><td>${fmt(c.km,0)}</td><td>${fmt(c.liters,3)}</td><td>${c.liters?brl(c.price):'—'}</td><td>${brl(c.cost)}</td><td>${c.avg?fmt(c.avg):'—'}</td><td>${c.perKm?fmt(1/c.perKm):'—'}</td><td></td></tr></tfoot></table></div><p class="hint">O primeiro trecho começa no odômetro inicial da viagem. Cada trecho seguinte começa no km final do abastecimento anterior.</p>`}
+ $('report').innerHTML=`<div class="grid"><div><div class="hero-label">Distância percorrida</div><h2>${fmt(c.km,0)} km</h2></div><div><div class="hero-label">Total de combustível</div><h2>${fmt(c.liters,3)} L</h2></div><div><div class="hero-label">Preço médio ponderado</div><h2>${c.liters?brl(c.price)+'/L':'—'}</h2></div><div><div class="hero-label">Consumo médio</div><h2>${c.avg?fmt(c.avg)+' km/L':'—'}</h2></div><div><div class="hero-label">Custo por quilômetro</div><h2>${c.perKm?brl(c.perKm)+'/km':'—'}</h2></div><div><div class="hero-label">Total gasto</div><h2>${brl(c.cost)}</h2></div></div>`;
+}
+function renderAll(){renderHome();if(activeTripId)renderDetail()}
+$('addTrip').onclick=()=>{if(!db.vehicles.length){alert('Primeiro cadastre um veículo. Depois você poderá criar a viagem.');openVehicle();return}editingTrip=null;$('tripForm').reset();$('tripModalTitle').textContent='Nova viagem';$('tripDate').value=today();$('tripStatus').value='Em andamento';fillVehicleSelect();open('tripModal')};
+function fillVehicleSelect(){ $('tripVehicle').innerHTML=db.vehicles.map(v=>`<option value="${v.id}">${esc(vehicleLabel(v))}</option>`).join('')}
+$('tripForm').onsubmit=e=>{e.preventDefault();let v=db.vehicles.find(x=>x.id===$('tripVehicle').value);if(!v)return;let snapshot={...v,label:vehicleLabel(v)};if(editingTrip){let t=db.trips.find(x=>x.id===editingTrip);t.name=$('tripName').value.trim();t.date=$('tripDate').value;t.startOdo=Number($('tripStart').value);t.status=$('tripStatus').value;if(t.vehicleId!==v.id){t.vehicleId=v.id;t.vehicleSnapshot=snapshot}}else{let t={id:uid(),name:$('tripName').value.trim(),date:$('tripDate').value,startOdo:Number($('tripStart').value),status:$('tripStatus').value,vehicleId:v.id,vehicleSnapshot:snapshot,entries:[],createdAt:new Date().toISOString()};db.trips.push(t);activeTripId=t.id}save();close();if(activeTripId){showView('detailView');renderDetail()}};
+function openVehicle(id=null){editingVehicle=id;$('vehicleForm').reset();$('vehicleModalTitle').textContent=id?'Editar veículo':'Cadastrar veículo';if(id){let v=db.vehicles.find(x=>x.id===id);$('vBrand').value=v.brand;$('vModel').value=v.model;$('vPlate').value=v.plate||'';$('vFuel').value=v.fuel||'Gasolina'}open('vehicleModal')}
+$('addVehicle').onclick=()=>openVehicle();$('vehicleForm').onsubmit=e=>{e.preventDefault();let v={brand:$('vBrand').value.trim(),model:$('vModel').value.trim(),plate:$('vPlate').value.trim().toUpperCase(),fuel:$('vFuel').value};if(editingVehicle)Object.assign(db.vehicles.find(x=>x.id===editingVehicle),v);else db.vehicles.push({id:uid(),...v});save();close()};
+$('vehicleList').onclick=e=>{let id=e.target.dataset.editVehicle,del=e.target.dataset.deleteVehicle;if(id)openVehicle(id);if(del){if(db.trips.some(t=>t.vehicleId===del)){alert('Este veículo está associado a uma ou mais viagens. Não é possível excluí-lo, mas você pode editar o cadastro.');return}if(confirm('Excluir este veículo?')){db.vehicles=db.vehicles.filter(v=>v.id!==del);save()}}};
+$('tripCards').onclick=e=>{if(e.target.closest('[data-first-trip]')){$('addTrip').click();return}let b=e.target.closest('[data-open-trip]');if(b){activeTripId=b.dataset.openTrip;showView('detailView');renderDetail()}};
+$('backHome').onclick=()=>{showView('homeView');renderHome()};
+$('editTrip').onclick=()=>{let t=tripById();editingTrip=t.id;$('tripForm').reset();$('tripModalTitle').textContent='Editar viagem';$('tripName').value=t.name;$('tripDate').value=t.date;$('tripStart').value=t.startOdo;$('tripStatus').value=t.status;fillVehicleSelect();$('tripVehicle').value=t.vehicleId;open('tripModal')};
+$('addFuel').onclick=()=>{editingFuel=null;$('fuelForm').reset();$('fuelModalTitle').textContent='Novo abastecimento';$('fuelDate').value=today();let t=tripById(),c=calc(t);$('fuelOdo').value=c.last||'';open('fuelModal')};
+$('fuelForm').onsubmit=e=>{e.preventDefault();let t=tripById(),entry={id:editingFuel||uid(),date:$('fuelDate').value,odo:Number($('fuelOdo').value),liters:Number($('fuelLiters').value),price:Number($('fuelPrice').value),note:$('fuelNote').value.trim()};if(entry.odo<t.startOdo){alert('A quilometragem não pode ser menor que o odômetro inicial da viagem.');return}if(entry.liters<=0||entry.price<=0){alert('Informe litros e preço por litro maiores que zero.');return}if(editingFuel){t.entries=t.entries.map(x=>x.id===editingFuel?entry:x)}else t.entries.push(entry);if(sortedEntries(t).some((x,i,a)=>i&&x.odo<a[i-1].odo)){alert('Atenção: há abastecimentos com quilometragem fora de ordem. Confira os registros.');}save();close()};
+$('fuelTable').onclick=e=>{let edit=e.target.dataset.editFuel,del=e.target.dataset.deleteFuel,t=tripById();if(edit){let x=t.entries.find(z=>z.id===edit);editingFuel=edit;$('fuelModalTitle').textContent='Editar abastecimento';$('fuelDate').value=x.date;$('fuelOdo').value=x.odo;$('fuelLiters').value=x.liters;$('fuelPrice').value=x.price;$('fuelNote').value=x.note||'';open('fuelModal')}if(del&&confirm('Excluir este abastecimento?')){t.entries=t.entries.filter(x=>x.id!==del);save()}};
+$('finishTrip').onclick=()=>{let t=tripById();if(confirm('Marcar esta viagem como concluída?')){t.status='Concluída';save();showView('homeView')}};
+$('removeTrip').onclick=()=>{let t=tripById();if(confirm('Excluir esta viagem e todos os seus abastecimentos? Esta ação não pode ser desfeita.')){db.trips=db.trips.filter(x=>x.id!==t.id);activeTripId=null;save();showView('homeView')}};
+function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+$('backupBtn').onclick=()=>download('backup-controle-de-viagem.json',JSON.stringify(db,null,2),'application/json');$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.trips)||!Array.isArray(d.vehicles))throw Error();if(confirm('A restauração substituirá os dados atuais deste aparelho. Continuar?')){db=d;save();alert('Backup restaurado com sucesso.')}}catch(err){alert('Não foi possível ler esse backup.')}e.target.value=''};
+function csv(){let t=tripById();if(!t)return;let c=calc(t),rows=[['Viagem',t.name],['Veículo',t.vehicleSnapshot?.label||''],[],['Abast.','Km Inicial','Km Final','Km rodado','Qt. Litros','Valor Litro','Valor Pago','Média km/L','Km por R$'],...c.es.map((e,i)=>{let start=i?c.es[i-1].odo:t.startOdo,d=Math.max(0,e.odo-start),paid=e.liters*e.price;return [i+1,start,e.odo,d,e.liters,e.price,paid,e.liters&&d?d/e.liters:'',paid&&d?d/paid:'']}),['TOTAL','','',c.km,c.liters,c.liters?c.price:'',c.cost,c.avg||'',c.cost?c.km/c.cost:'']];let s='\\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\\r\\n');download('relatorio-'+t.name.replace(/[^a-z0-9]/gi,'-')+'.csv',s,'text/csv;charset=utf-8')}
+$('csvBtn').onclick=csv;$('printBtn').onclick=()=>window.print();
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{let id=b.dataset.view;showView(id);if(id==='homeView'&&b.id==='navVehicles'){$('vehicleList').scrollIntoView({behavior:'smooth',block:'center'})}});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true};
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();
+renderAll();
 </script>
 </body></html>
