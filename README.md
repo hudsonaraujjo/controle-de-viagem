@@ -1,30 +1,28 @@
-# Controle de Viagem — versão 2
+# TripFuel — versão 3.0
 
-Aplicativo PWA simples para organizar viagens independentes e abastecimentos.
+PWA para controle de combustível por viagem.
 
 ## Arquivos
 - `index.html`: aplicativo.
-- `manifest.webmanifest`: configuração de instalação PWA.
+- `manifest.webmanifest`: nome e instalação TripFuel.
 - `sw.js`: cache e funcionamento offline.
-- `icon-192.png` e `icon-512.png`: ícones.
+- `icon-192.png` e `icon-512.png`: novo ícone.
+- `tripfuel-intro.webp`: tela de abertura com a arte aprovada.
 
 ## Publicação no GitHub Pages
 1. Abra o repositório `controle-de-viagem`.
 2. Em **Code**, use **Add file > Upload files**.
-3. Envie os cinco arquivos desta pasta para a raiz do repositório, substituindo os arquivos de mesmo nome quando solicitado.
+3. Envie todos os arquivos desta pasta para a raiz do repositório, substituindo os arquivos de mesmo nome.
 4. Clique em **Commit changes**.
 5. Aguarde a execução verde em **Actions** e abra o endereço do Pages.
 
-## Recursos
-- Histórico de viagens independentes.
-- Cadastro de veículos e associação do veículo à viagem.
-- O nome/modelo/placa do veículo fica congelado na viagem para preservar o histórico.
-- Registro, edição e exclusão de abastecimentos.
-- Quilometragem inicial do trecho preenchida a partir do fim do trecho anterior.
-- Cálculo de km rodado, valor pago, preço médio por litro, km/L, custo/km e km por real.
-- Relatório em tabela, exportação CSV e impressão/Salvar como PDF.
-- Backup e restauração JSON.
-- Dados locais no navegador; sem login e sem nuvem.
+## Dados existentes
+A chave de armazenamento local permanece `controle-viagem-v2`, para preservar os dados já registrados no navegador/aparelho. A atualização não sincroniza os dados entre dispositivos; mantenha backups periódicos.
 
-## Importante
-Os dados da versão anterior não são apagados automaticamente, mas a versão 2 usa uma nova chave local. Faça backup de dados importantes antes de trocar a versão. Para dados novos, use o botão **Baixar backup** periodicamente.
+## Novidades
+- Marca TripFuel e novo ícone.
+- Tela de abertura baseada no painel esquerdo da arte aprovada.
+- Identidade visual escura em azul-petróleo e turquesa.
+- Rodapé técnico removido.
+- Identificação TripFuel no relatório impresso/PDF.
+- Cache PWA atualizado para a versão 3.0.
