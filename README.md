@@ -26,3 +26,6 @@ A chave de armazenamento local permanece `controle-viagem-v2`, para preservar os
 - Rodapé técnico removido.
 - Identificação TripFuel no relatório impresso/PDF.
 - Cache PWA atualizado para a versão 3.0.
+
+
+Versão 3.3: tela de abertura em tela cheia no celular, com `object-fit: cover` e enquadramento central levemente ajustado para aproveitar melhor a área disponível. Cache atualizado.
